@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - NexGen Solutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="sh-nav">
+    <a href="{{ url_for('sh_home') }}" class="nav-logo" style="color:#a78bfa;">NexGen Solutions</a>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('sh_home') }}">Home</a></li>
+        <li><a href="{{ url_for('sh_about') }}">About</a></li>
+        <li><a href="{{ url_for('sh_services') }}">Services</a></li>
+        <li><a href="{{ url_for('sh_contact') }}">Contact</a></li>
+        <li><a href="{{ url_for('chatbot') }}">Chatbot 🤖</a></li>
+        <li><a href="{{ url_for('home') }}" style="color:#00d4ff;">← Portfolio</a></li>
+    </ul>
+</nav>
+
+<div class="flash-messages">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+</div>
+
+<section class="sh-hero" style="padding:4rem 2rem;">
+    <h1>Our <span>Services</span></h1>
+    <p>Complete digital solutions for your business needs</p>
+</section>
+
+<section class="section">
+    <h2 class="section-title">What We Offer</h2>
+
+    <div class="cards-grid">
+        <div class="card animate-on-scroll" style="border-color:rgba(124,58,237,0.2);">
+            <span class="service-icon">💻</span>
+            <h3>Web Development</h3>
+            <p>Custom websites and web applications tailored to your business. Fast, secure, and scalable.</p>
+            <ul style="color:#9ca3af; margin-top:1rem; padding-left:1.2rem; font-size:0.9rem;">
+                <li>Frontend Development</li><li>Backend APIs</li>
+                <li>E-Commerce Websites</li><li>CMS Development</li>
+            </ul>
+        </div>
+
+        <div class="card animate-on-scroll" style="border-color:rgba(124,58,237,0.2);">
+            <span class="service-icon">📱</span>
+            <h3>Mobile App Development</h3>
+            <p>Native and cross-platform mobile apps for Android and iOS with great user experience.</p>
+            <ul style="color:#9ca3af; margin-top:1rem; padding-left:1.2rem; font-size:0.9rem;">
+                <li>Android Development</li><li>iOS Development</li>
+                <li>Cross-Platform Apps</li><li>App Maintenance</li>
+            </ul>
+        </div>
+
+        <div class="card animate-on-scroll" style="border-color:rgba(124,58,237,0.2);">
+            <span class="service-icon">🎨</span>
+            <h3>UI/UX Design</h3>
+            <p>Beautiful, intuitive interfaces that provide exceptional user experiences.</p>
+            <ul style="color:#9ca3af; margin-top:1rem; padding-left:1.2rem; font-size:0.9rem;">
+                <li>Wireframing</li><li>Prototyping</li>
+                <li>User Research</li><li>Design Systems</li>
+            </ul>
+        </div>
+
+        <div class="card animate-on-scroll" style="border-color:rgba(124,58,237,0.2);">
+            <span class="service-icon">🗄️</span>
+            <h3>Database Solutions</h3>
+            <p>Expert database design, optimization, and management for high-performance applications.</p>
+            <ul style="color:#9ca3af; margin-top:1rem; padding-left:1.2rem; font-size:0.9rem;">
+                <li>Database Design</li><li>Query Optimization</li>
+                <li>Data Migration</li><li>Backup Solutions</li>
+            </ul>
+        </div>
+
+        <div class="card animate-on-scroll" style="border-color:rgba(124,58,237,0.2);">
+            <span class="service-icon">🔒</span>
+            <h3>Cybersecurity</h3>
+            <p>Protecting your digital assets with security audits and implementation.</p>
+            <ul style="color:#9ca3af; margin-top:1rem; padding-left:1.2rem; font-size:0.9rem;">
+                <li>Security Audits</li><li>SSL Implementation</li>
+                <li>Penetration Testing</li><li>Security Consulting</li>
+            </ul>
+        </div>
+
+        <div class="card animate-on-scroll" style="border-color:rgba(124,58,237,0.2);">
+            <span class="service-icon">☁️</span>
+            <h3>IT Consulting</h3>
+            <p>Strategic technology consulting to help your business make the right tech decisions.</p>
+            <ul style="color:#9ca3af; margin-top:1rem; padding-left:1.2rem; font-size:0.9rem;">
+                <li>Tech Strategy</li><li>Cloud Migration</li>
+                <li>System Architecture</li><li>Process Automation</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section style="background:#111827; padding:4rem 2rem;">
+    <div style="max-width:1000px; margin:0 auto; text-align:center;">
+        <h2 class="section-title">Pricing Plans</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem;">
+
+            <div class="card" style="text-align:center;">
+                <h3 style="color:#a78bfa;">Starter</h3>
+                <div style="font-size:2rem; font-weight:bold; color:white; margin:1rem 0;">PKR 25,000</div>
+                <p style="color:#9ca3af; font-size:0.85rem;">per project</p>
+                <ul style="color:#9ca3af; list-style:none; margin-top:1rem; font-size:0.9rem;">
+                    <li>✅ Basic Website (5 pages)</li>
+                    <li>✅ Mobile Responsive</li>
+                    <li>✅ 1 Month Support</li>
+                </ul>
+                <a href="{{ url_for('sh_contact') }}" class="btn btn-outline"
+                   style="margin-top:1.5rem; border-color:#7c3aed; color:#a78bfa; display:block;">Get Started</a>
+            </div>
+
+            <div class="card" style="text-align:center; border-color:#7c3aed; box-shadow:0 0 20px rgba(124,58,237,0.3);">
+                <div style="background:linear-gradient(135deg,#7c3aed,#a78bfa); color:white;
+                            padding:0.3rem; border-radius:6px; font-size:0.8rem; margin-bottom:1rem;">POPULAR</div>
+                <h3 style="color:#a78bfa;">Professional</h3>
+                <div style="font-size:2rem; font-weight:bold; color:white; margin:1rem 0;">PKR 60,000</div>
+                <p style="color:#9ca3af; font-size:0.85rem;">per project</p>
+                <ul style="color:#9ca3af; list-style:none; margin-top:1rem; font-size:0.9rem;">
+                    <li>✅ Full Web App</li>
+                    <li>✅ Database + Admin Panel</li>
+                    <li>✅ 3 Months Support</li>
+                </ul>
+                <a href="{{ url_for('sh_contact') }}" class="btn btn-primary"
+                   style="margin-top:1.5rem; background:linear-gradient(135deg,#7c3aed,#a78bfa); display:block;">Get Started</a>
+            </div>
+
+            <div class="card" style="text-align:center;">
+                <h3 style="color:#a78bfa;">Enterprise</h3>
+                <div style="font-size:2rem; font-weight:bold; color:white; margin:1rem 0;">Custom</div>
+                <p style="color:#9ca3af; font-size:0.85rem;">contact for quote</p>
+                <ul style="color:#9ca3af; list-style:none; margin-top:1rem; font-size:0.9rem;">
+                    <li>✅ Custom Full-Stack Solution</li>
+                    <li>✅ Priority Support</li>
+                    <li>✅ 1 Year Support</li>
+                </ul>
+                <a href="{{ url_for('sh_contact') }}" class="btn btn-outline"
+                   style="margin-top:1.5rem; border-color:#7c3aed; color:#a78bfa; display:block;">Contact Us</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer style="border-top-color:rgba(124,58,237,0.3);">
+    <p>© 2024 <span style="color:#a78bfa;">NexGen Solutions</span> | Mansoor Ur Rehman | SU-23-01-002-066</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

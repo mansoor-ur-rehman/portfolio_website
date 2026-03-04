@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - NexGen Solutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="sh-nav">
+    <a href="{{ url_for('sh_home') }}" class="nav-logo" style="color:#a78bfa;">NexGen Solutions</a>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('sh_home') }}">Home</a></li>
+        <li><a href="{{ url_for('sh_about') }}">About</a></li>
+        <li><a href="{{ url_for('sh_services') }}">Services</a></li>
+        <li><a href="{{ url_for('sh_contact') }}">Contact</a></li>
+        <li><a href="{{ url_for('chatbot') }}">Chatbot 🤖</a></li>
+        <li><a href="{{ url_for('home') }}" style="color:#00d4ff;">← Portfolio</a></li>
+    </ul>
+</nav>
+
+<div class="flash-messages">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+</div>
+
+<!-- HERO BANNER -->
+<section class="sh-hero" style="padding:4rem 2rem;">
+    <h1>About <span>NexGen</span></h1>
+    <p>Our story, mission, and the team behind the innovation</p>
+</section>
+
+<!-- WHO WE ARE -->
+<section class="section">
+    <div class="about-grid">
+        <div>
+            <!--
+                🔹 SOFTWARE HOUSE ABOUT IMAGE:
+                Place image at: static/images/sh_about.jpg
+            -->
+            <img src="{{ url_for('static', filename='images/sh_about.jpg') }}"
+                 alt="NexGen Office"
+                 class="about-img" style="border-color:#7c3aed;"
+                 onerror="this.src='https://via.placeholder.com/400x500/1a1a2e/7c3aed?text=NexGen+Office'">
+        </div>
+
+        <div class="about-text">
+            <h2 style="color:#a78bfa;">Who We Are</h2>
+            <p>NexGen Solutions is a dynamic software house based in Pakistan, specializing in delivering innovative digital solutions to businesses worldwide. Founded by passionate developers, we bring ideas to life through code.</p>
+            <p>Our team combines technical expertise with creative thinking to build software that truly makes a difference for our clients.</p>
+            <p>We believe in long-term partnerships, transparent communication, and delivering results that exceed expectations.</p>
+
+            <table class="info-table">
+                <tr><td>Founded:</td><td>2022</td></tr>
+                <tr><td>Location:</td><td>Pakistan (Remote Worldwide)</td></tr>
+                <tr><td>Team Size:</td><td>10+ Professionals</td></tr>
+                <tr><td>Clients:</td><td>30+ Worldwide</td></tr>
+                <tr><td>Projects:</td><td>50+ Delivered</td></tr>
+                <tr><td>Specialty:</td><td>Web & Mobile Development</td></tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section style="background:#111827; padding:4rem 2rem;">
+    <div style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+        <div class="card" style="border-color:rgba(124,58,237,0.3);">
+            <span style="font-size:3rem;">🎯</span>
+            <h3 style="margin-top:1rem; color:#a78bfa;">Our Mission</h3>
+            <p>To empower businesses with cutting-edge technology solutions that drive growth, efficiency, and innovation in the digital age.</p>
+        </div>
+        <div class="card" style="border-color:rgba(124,58,237,0.3);">
+            <span style="font-size:3rem;">🔭</span>
+            <h3 style="margin-top:1rem; color:#a78bfa;">Our Vision</h3>
+            <p>To become Pakistan's most trusted software house, known for quality, reliability, and transformative digital experiences.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM SECTION -->
+<section class="section">
+    <h2 class="section-title">Meet Our Team</h2>
+    <div class="team-grid">
+
+        <!-- TEAM CARD 1 -->
+        <!--
+            🔹 TEAM IMAGES:
+            Place photos at: static/images/team1.jpg, team2.jpg, etc.
+        -->
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team1.jpg') }}"
+                 alt="CEO"
+                 onerror="this.src='https://via.placeholder.com/80x80/1f2937/7c3aed?text=CEO'">
+            <h4>Mansoor Ur Rehman</h4>
+            <p>Founder & CEO</p>
+        </div>
+
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team2.jpg') }}"
+                 alt="Developer"
+                 onerror="this.src='https://via.placeholder.com/80x80/1f2937/7c3aed?text=Dev'">
+            <!-- 🔹 REPLACE: team member names -->
+            <h4>PASTE_NAME_HERE</h4>
+            <p>Lead Developer</p>
+        </div>
+
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team3.jpg') }}"
+                 alt="Designer"
+                 onerror="this.src='https://via.placeholder.com/80x80/1f2937/7c3aed?text=Design'">
+            <h4>PASTE_NAME_HERE</h4>
+            <p>UI/UX Designer</p>
+        </div>
+
+        <div class="team-card">
+            <img src="{{ url_for('static', filename='images/team4.jpg') }}"
+                 alt="PM"
+                 onerror="this.src='https://via.placeholder.com/80x80/1f2937/7c3aed?text=PM'">
+            <h4>PASTE_NAME_HERE</h4>
+            <p>Project Manager</p>
+        </div>
+
+    </div>
+</section>
+
+<footer style="border-top-color:rgba(124,58,237,0.3);">
+    <p>© 2024 <span style="color:#a78bfa;">NexGen Solutions</span> | Mansoor Ur Rehman | SU-23-01-002-066</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Mansoor Ur Rehman</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('home') }}" class="nav-logo">MR.</a>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('skills') }}">Skills</a></li>
+        <li><a href="{{ url_for('products') }}">Products</a></li>
+        <li><a href="{{ url_for('services') }}">Services</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
+        {% if session.username %}
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        {% else %}
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+<div class="flash-messages">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+</div>
+
+<section class="section">
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="contact-grid">
+
+        <!-- CONTACT FORM — data is saved to SQLite database -->
+        <div>
+            <h3 style="color:white; margin-bottom:1.5rem;">Send a Message</h3>
+
+            <!-- method="POST" submits to Flask /contact route -->
+            <form method="POST" action="{{ url_for('contact') }}">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;">
+                    Send Message 📨
+                </button>
+            </form>
+        </div>
+
+        <!-- SOCIAL / CONTACT LINKS -->
+        <div>
+            <h3 style="color:white; margin-bottom:1.5rem;">Find Me Online</h3>
+            <p style="color:#9ca3af; margin-bottom:1.5rem;">
+                Feel free to reach out through any of these platforms. I usually respond within 24 hours.
+            </p>
+
+            <div class="social-links">
+
+                <!-- 🔹 REPLACE: PASTE_EMAIL_HERE with your actual email -->
+                <a href="mailto:PASTE_EMAIL_HERE" class="social-link">
+                    <span style="font-size:1.5rem;">📧</span>
+                    <div>
+                        <div style="color:white; font-weight:600;">Email</div>
+                        <div style="font-size:0.85rem;">PASTE_EMAIL_HERE</div>
+                    </div>
+                </a>
+
+                <!-- 🔹 REPLACE: PASTE_LINKEDIN_URL_HERE -->
+                <a href="PASTE_LINKEDIN_URL_HERE" target="_blank" class="social-link">
+                    <span style="font-size:1.5rem;">💼</span>
+                    <div>
+                        <div style="color:white; font-weight:600;">LinkedIn</div>
+                        <div style="font-size:0.85rem;">linkedin.com/in/your-profile</div>
+                    </div>
+                </a>
+
+                <!-- 🔹 REPLACE: PASTE_GITHUB_URL_HERE -->
+                <a href="PASTE_GITHUB_URL_HERE" target="_blank" class="social-link">
+                    <span style="font-size:1.5rem;">🐙</span>
+                    <div>
+                        <div style="color:white; font-weight:600;">GitHub</div>
+                        <div style="font-size:0.85rem;">github.com/your-username</div>
+                    </div>
+                </a>
+
+                <!-- 🔹 REPLACE: PASTE_FACEBOOK_URL_HERE -->
+                <a href="PASTE_FACEBOOK_URL_HERE" target="_blank" class="social-link">
+                    <span style="font-size:1.5rem;">📘</span>
+                    <div>
+                        <div style="color:white; font-weight:600;">Facebook</div>
+                        <div style="font-size:0.85rem;">facebook.com/your-profile</div>
+                    </div>
+                </a>
+
+                <!-- 🔹 REPLACE: PASTE_X_URL_HERE -->
+                <a href="PASTE_X_URL_HERE" target="_blank" class="social-link">
+                    <span style="font-size:1.5rem;">🐦</span>
+                    <div>
+                        <div style="color:white; font-weight:600;">X (Twitter)</div>
+                        <div style="font-size:0.85rem;">twitter.com/your-handle</div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>Made with ❤️ by <span>Mansoor Ur Rehman</span> | BS Software Engineering – 5th Semester</p>
+    <p style="margin-top:0.5rem; font-size:0.8rem;">Registration: SU-23-01-002-066</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

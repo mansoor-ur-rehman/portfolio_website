@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - NexGen Solutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="sh-nav">
+    <a href="{{ url_for('sh_home') }}" class="nav-logo" style="color:#a78bfa;">NexGen Solutions</a>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('sh_home') }}">Home</a></li>
+        <li><a href="{{ url_for('sh_about') }}">About</a></li>
+        <li><a href="{{ url_for('sh_services') }}">Services</a></li>
+        <li><a href="{{ url_for('sh_contact') }}">Contact</a></li>
+        <li><a href="{{ url_for('chatbot') }}">Chatbot 🤖</a></li>
+        <li><a href="{{ url_for('home') }}" style="color:#00d4ff;">← Portfolio</a></li>
+    </ul>
+</nav>
+
+<div class="flash-messages">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+</div>
+
+<section class="sh-hero" style="padding:4rem 2rem;">
+    <h1>Contact <span>Us</span></h1>
+    <p>Let's discuss your project — we'd love to hear from you</p>
+</section>
+
+<section class="section">
+    <div class="contact-grid">
+
+        <!-- CONTACT FORM — saved to SQLite database -->
+        <div>
+            <h3 style="color:white; margin-bottom:1.5rem;">Send Us a Message</h3>
+
+            <form method="POST" action="{{ url_for('sh_contact') }}">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Project Details</label>
+                    <textarea id="message" name="message" placeholder="Describe your project or question..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                        style="width:100%; background:linear-gradient(135deg,#7c3aed,#a78bfa);">
+                    Send Message 🚀
+                </button>
+            </form>
+        </div>
+
+        <!-- CONTACT INFO -->
+        <div>
+            <h3 style="color:white; margin-bottom:1.5rem;">Get In Touch</h3>
+            <p style="color:#9ca3af; margin-bottom:1.5rem;">
+                We're here to help you build something great. Reach out through any channel below.
+            </p>
+
+            <div class="social-links">
+
+                <!-- 🔹 REPLACE: PASTE_EMAIL_HERE -->
+                <a href="mailto:PASTE_EMAIL_HERE" class="social-link">
+                    <span style="font-size:1.5rem;">📧</span>
+                    <div>
+                        <div style="color:white; font-weight:600;">Email Us</div>
+                        <div style="font-size:0.85rem;">PASTE_EMAIL_HERE</div>
+                    </div>
+                </a>
+
+                <!-- 🔹 REPLACE: PASTE_PHONE_HERE -->
+                <div class="social-link" style="cursor:default;">
+                    <span style="font-size:1.5rem;">📞</span>
+                    <div>
+                        <div style="color:white; font-weight:600;">Call Us</div>
+                        <div style="font-size:0.85rem;">PASTE_PHONE_HERE</div>
+                    </div>
+                </div>
+
+                <!-- 🔹 REPLACE: PASTE_LINKEDIN_URL_HERE -->
+                <a href="PASTE_LINKEDIN_URL_HERE" target="_blank" class="social-link">
+                    <span style="font-size:1.5rem;">💼</span>
+                    <div>
+                        <div style="color:white; font-weight:600;">LinkedIn</div>
+                        <div style="font-size:0.85rem;">NexGen Solutions</div>
+                    </div>
+                </a>
+
+                <div class="social-link" style="cursor:default;">
+                    <span style="font-size:1.5rem;">🕐</span>
+                    <div>
+                        <div style="color:white; font-weight:600;">Office Hours</div>
+                        <div style="font-size:0.85rem;">Mon–Fri: 9 AM – 6 PM (PKT)</div>
+                    </div>
+                </div>
+
+                <div class="social-link" style="cursor:default;">
+                    <span style="font-size:1.5rem;">📍</span>
+                    <div>
+                        <div style="color:white; font-weight:600;">Location</div>
+                        <div style="font-size:0.85rem;">Pakistan (Remote Worldwide)</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Chatbot CTA -->
+            <div style="margin-top:2rem; padding:1.5rem; background:#1f2937; border-radius:12px;
+                        border:1px solid rgba(124,58,237,0.3); text-align:center;">
+                <p style="color:#a78bfa; font-weight:600; margin-bottom:0.5rem;">🤖 Try our Chatbot!</p>
+                <p style="color:#9ca3af; font-size:0.9rem; margin-bottom:1rem;">Get instant answers to common questions.</p>
+                <a href="{{ url_for('chatbot') }}" class="btn btn-outline"
+                   style="border-color:#7c3aed; color:#a78bfa;">Chat Now</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer style="border-top-color:rgba(124,58,237,0.3);">
+    <p>© 2024 <span style="color:#a78bfa;">NexGen Solutions</span> | Mansoor Ur Rehman | SU-23-01-002-066</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

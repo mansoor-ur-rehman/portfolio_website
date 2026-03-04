@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Mansoor Ur Rehman</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('home') }}" class="nav-logo">MR.</a>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('skills') }}">Skills</a></li>
+        <li><a href="{{ url_for('products') }}">Products</a></li>
+        <li><a href="{{ url_for('services') }}">Services</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        <li><a href="{{ url_for('chatbot') }}">Chatbot</a></li>
+        {% if session.username %}
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        {% else %}
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+<div class="flash-messages">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+</div>
+
+<!-- ABOUT SECTION -->
+<section class="section">
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-grid">
+
+        <!-- ABOUT IMAGE -->
+        <!--
+            🔹 ABOUT PAGE IMAGE:
+            Place your photo at: static/images/about.jpg
+            Recommended: 400x500 pixels, portrait orientation
+        -->
+        <div>
+            <img src="{{ url_for('static', filename='images/about.jpg') }}"
+                 alt="About Mansoor"
+                 class="about-img"
+                 onerror="this.src='https://via.placeholder.com/350x450/111827/00d4ff?text=Mansoor'">
+        </div>
+
+        <!-- ABOUT TEXT -->
+        <div class="about-text">
+            <h2>Mansoor Ur Rehman</h2>
+
+            <p>I am a passionate Software Engineering student currently in my 5th semester at
+            sarhad university of science & IT. I love building web applications and solving real-world
+            problems through code.</p>
+
+            <p>My journey in programming started with Python and has expanded to include
+            full-stack web development. I enjoy learning new technologies and working on
+            projects that make a difference.</p>
+
+            <p>When I'm not coding, I enjoy reading tech articles, exploring open-source
+            projects, and collaborating with fellow developers.</p>
+
+            <!-- Personal Info Table -->
+            <table class="info-table">
+                <tr><td>Name:</td><td>Mansoor Ur Rehman</td></tr>
+                <tr><td>Reg. Number:</td><td>SU-23-01-002-066</td></tr>
+                <tr><td>Department:</td><td>BS Software Engineering</td></tr>
+                <tr><td>Semester:</td><td>5th Semester</td></tr>
+                <tr><td>University:</td><td>Sarhad University of sciences & IT</td></tr>
+                <!-- 🔹 REPLACE: paste your email below -->
+                <tr><td>Email:</td><td>mansoorurrehman075@gmail.com</td></tr>
+                <tr><td>Location:</td><td>Pakistan</td></tr>
+            </table>
+
+            <div style="margin-top:2rem;">
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Contact Me</a>
+                <!-- 🔹 REPLACE: link to your CV/resume file -->
+                <a href="#" class="btn btn-outline" style="margin-left:1rem;">Download CV</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION SECTION -->
+<section style="background-color:#111827; padding:4rem 2rem;">
+    <div style="max-width:1200px; margin:0 auto;">
+        <h2 class="section-title">Education</h2>
+        <div class="cards-grid">
+            <div class="card animate-on-scroll">
+                <span style="font-size:2rem;">🎓</span>
+                <h3 style="margin-top:1rem;">BS Software Engineering</h3>
+                <p style="color:#00d4ff; margin:0.5rem 0;">Sukkur IBA University</p>
+                <p>2023 – Present | 5th Semester</p>
+                <p style="margin-top:0.5rem;">Studying software development, algorithms, databases, and modern web technologies.</p>
+            </div>
+            <div class="card animate-on-scroll">
+                <span style="font-size:2rem;">📘</span>
+                <h3 style="margin-top:1rem;">Intermediate (Pre-Engineering)</h3>
+                <!-- 🔹 REPLACE: your college name and year -->
+                <p style="color:#00d4ff; margin:0.5rem 0;">PASTE_COLLEGE_NAME_HERE</p>
+                <p>Completed | Year: PASTE_YEAR_HERE</p>
+                <p style="margin-top:0.5rem;">Studied Physics, Chemistry, and Mathematics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Made with ❤️ by <span>Mansoor Ur Rehman</span> | BS Software Engineering – 5th Semester</p>
+    <p style="margin-top:0.5rem; font-size:0.8rem;">Registration: SU-23-01-002-066</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
